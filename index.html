@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalehPlay | وب‌سایت رسمی</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Theme custom properties and neon gaming styling */
+    :root {
+      --blue: #159cff;
+      --bg: #06111f;
+      --card: rgba(10, 28, 48, 0.92);
+      --text: #f4f9ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: Tahoma, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Fixed full-viewport background layer */
+    #background {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 20% 20%, #104878, transparent 40%),
+        radial-gradient(circle at 80% 70%, #163a63, transparent 40%),
+        var(--bg);
+      background-size: cover;
+      background-position: center;
+      transition: 0.4s;
+    }
+
+    header {
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      background: rgba(3, 12, 23, 0.92);
+      border-bottom: 2px solid var(--blue);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header strong {
+      color: var(--blue);
+      font-size: 1.6rem;
+      text-shadow: 0 0 12px var(--blue);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    a:hover {
+      color: var(--blue);
+    }
+
+    button, .button, input {
+      font: inherit;
+    }
+
+    button, .button {
+      border: 1px solid var(--blue);
+      border-radius: 10px;
+      padding: 10px 16px;
+      color: #fff;
+      background: #0d3558;
+      cursor: pointer;
+      box-shadow: 0 0 12px #159cff44;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:hover, .button:hover {
+      background: var(--blue);
+      color: #02101e;
+      transform: translateY(-1px);
+    }
+
+    main {
+      width: min(1080px, 92%);
+      margin: auto;
+      padding-bottom: 40px;
+    }
+
+    .hero {
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 0;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      margin: 0 0 10px;
+    }
+
+    h1 span, h2, h3 {
+      color: var(--blue);
+    }
+
+    section {
+      padding: 25px 0;
+      border-top: 1px solid #159cff22;
+    }
+
+    .card {
+      padding: 20px;
+      margin: 14px 0;
+      background: var(--card);
+      border: 1px solid var(--blue);
+      border-radius: 18px;
+      box-shadow: 0 0 18px #159cff18;
+      backdrop-filter: blur(4px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    input[type="number"] {
+      width: 100%;
+      margin: 8px 0;
+      padding: 11px;
+      color: #fff;
+      background: #081b30;
+      border: 1px solid #159cff66;
+      border-radius: 10px;
+    }
+
+    input[type="color"] {
+      width: 60px;
+      height: 38px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    input[type="file"] {
+      margin: 8px 0;
+      color: #cfe4fa;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    #gameButtons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    #gameArea {
+      padding: 20px;
+      min-height: 150px;
+      border: 1px dashed #159cff55;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .reaction {
+      width: 100%;
+      max-width: 360px;
+      min-height: 100px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--blue);
+      border-radius: 14px;
+      background: #293c50;
+      cursor: pointer;
+      font-weight: bold;
+      padding: 14px;
+    }
+
+    .reaction.ready {
+      background: #168447;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 15px;
+      cursor: pointer;
+    }
+
+    /* Non-intrusive toast/status notification box (replaces alert()) */
+    #toastBox {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 200;
+      max-width: min(360px, 90vw);
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #08223d;
+      border: 1px solid var(--blue);
+      color: #f4f9ff;
+      box-shadow: 0 0 20px #159cff55;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    footer {
+      margin-top: 35px;
+      padding: 24px;
+      color: #9ab5d1;
+      text-align: center;
+      border-top: 1px solid #159cff44;
+    }
+  </style>
+</head>
+<body>
+  <!-- Dynamic background container -->
+  <div id="background"></div>
+
+  <!-- Sticky top navigation bar -->
+  <header>
+    <strong id="headerName">SalehPlay</strong>
+    <nav aria-label="ناوبری اصلی">
+      <a href="#videos">ویدیوها</a>
+      <a href="#games">مینی‌گیم‌ها</a>
+      <button id="openAdmin" type="button">مدیریت سایت</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero section -->
+    <section class="hero">
+      <h1>به <span id="siteName">SalehPlay</span> خوش آمدی!</h1>
+      <p id="tagline">گیم‌پلی، لحظه‌های فان و ماجراجویی‌های صالح</p>
+      <div class="row mt-4">
+        <a id="aparat" class="button" href="https://www.aparat.com/salehplay2026" target="_blank" rel="noopener noreferrer">کانال آپارات ↗</a>
+      </div>
+    </section>
+
+    <!-- Videos section -->
+    <section id="videos">
+      <h2>🔥 ویدیوهای صالح</h2>
+      <div id="videoList" class="grid"></div>
+    </section>
+
+    <!-- Mini-games section -->
+    <section id="games">
+      <h2>🎮 مینی‌گیم‌ها</h2>
+      <div class="card">
+        <div id="gameButtons"></div>
+        <div id="gameArea">یکی از مینی‌گیم‌های بالا را انتخاب کن!</div>
+      </div>
+    </section>
+
+    <!-- Admin login and management panel -->
+    <section id="admin" class="hidden">
+      <h2>⚙️ مدیریت سایت</h2>
+
+      <div id="login" class="card max-w-md mx-auto">
+        <h3>ورود به پنل مدیریت</h3>
+        <input id="password" type="password" placeholder="رمز مدیریت را وارد کن...">
+        <div class="row">
+          <button id="loginButton" type="button" class="flex-1">ورود</button>
+          <button id="closeAdmin" type="button" style="background:#26394d;">بستن</button>
+        </div>
+        <p id="loginMessage" class="text-[#ff6b6b] mt-2 mb-0"></p>
+      </div>
+
+      <div id="panel" class="hidden">
+        <div class="card">
+          <h3>📝 تنظیمات اصلی سایت</h3>
+          <input id="nameInput" type="text" placeholder="نام سایت">
+          <input id="taglineInput" type="text" placeholder="شعار سایت">
+          <input id="aparatInput" type="url" placeholder="لینک کانال آپارات">
+          <button id="saveSettings" type="button">ذخیره تنظیمات</button>
+        </div>
+
+        <div class="card">
+          <h3>🎨 مدیریت پس‌زمینه و رنگ نئونی</h3>
+          <div class="row">
+            <label>تصویر پس‌زمینه: <input id="bgFile" type="file" accept="image/*"></label>
+            <button id="resetBg" type="button" style="background:#3a2736;">حذف پس‌زمینه</button>
+          </div>
+          <div class="row">
+            <label>رنگ حاشیه و نئون: <input id="colorInput" type="color" value="#159cff"></label>
+            <button id="saveDesign" type="button">ذخیره ظاهر سایت</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📹 مدیریت ویدیوها</h3>
+          <input id="videoName" type="text" placeholder="عنوان ویدیو">
+          <input id="videoUrl" type="url" placeholder="لینک ویدیو در آپارات">
+          <button id="addVideo" type="button">افزودن ویدیو</button>
+          <div id="manageVideos" class="mt-4"></div>
+        </div>
+
+        <div class="card">
+          <h3>🕹️ مدیریت مینی‌گیم‌ها و رکوردها</h3>
+          <div class="row">
+            <label class="checkbox-label"><input type="checkbox" id="chkClick" checked> سرعت کلیک</label>
+            <label class="checkbox-label"><input type="checkbox" id="chkReaction" checked> سرعت واکنش</label>
+            <label class="checkbox-label"><input type="checkbox" id="chkGuess" checked> حدس عدد</label>
+          </div>
+          <div class="row">
+            <button id="saveGames" type="button">ذخیره وضعیت بازی‌ها</button>
+            <button id="clearScores" type="button" style="background:#592626;">پاک کردن رکوردها</button>
+          </div>
+          <p id="bestScoreDisplay" class="text-[#8cd3ff] text-[0.95rem] mt-2"></p>
+        </div>
+
+        <div class="card">
+          <h3>💾 پشتیبان‌گیری و خروج</h3>
+          <div class="row">
+            <button id="exportData" type="button">دانلود فایل پشتیبان تنظیمات</button>
+            <button id="logout" type="button" style="background:#9e1f2d; border-color:#ff4d61;">خروج از پنل و بازگشت به سایت</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Notification message box -->
+  <div id="toastBox" class="hidden" role="status" aria-live="polite"></div>
+
+  <footer>SalehPlay 🎮 | ساخته شده با عشق برای گیمرها</footer>
+
+  <script>
+    // Admin access password and localStorage persistence key
+    const PASSWORD = "salehplay1395";
+    const KEY = "salehplay_full_v8";
+    const $ = id => document.getElementById(id);
+
+    const defaultState = {
+      name: "SalehPlay",
+      tagline: "گیم‌پلی، لحظه‌های فان و ماجراجویی‌های صالح",
+      aparat: "https://www.aparat.com/salehplay2026",
+      background: "",
+      color: "#159cff",
+      videos: [],
+      games: { click: true, reaction: true, guess: true },
+      bestClick: 0
+    };
+
+    // Safely load persisted state from localStorage
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return { ...defaultState, games: { ...defaultState.games }, videos: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState,
+          ...parsed,
+          games: { ...defaultState.games, ...(parsed.games || {}) },
+          videos: Array.isArray(parsed.videos) ? parsed.videos : []
+        };
+      } catch (err) {
+        return { ...defaultState, games: { ...defaultState.games }, videos: [] };
+      }
+    }
+
+    let data = loadState();
+    let toastTimer = null;
+
+    // Display a non-blocking status toast instead of alert()
+    function showMessage(msg) {
+      const box = $("toastBox");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 2800);
+    }
+
+    // Persist current state to localStorage
+    function save() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(data));
+      } catch (err) {
+        showMessage("خطا در ذخیره‌سازی اطلاعات در مرورگر!");
+      }
+    }
+
+    // Escape basic HTML characters to prevent injection in dynamic strings
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Render all UI sections from state
+    function render() {
+      $("siteName").textContent = $("headerName").textContent = data.name;
+      $("tagline").textContent = data.tagline;
+      $("aparat").href = data.aparat || "https://www.aparat.com/salehplay2026";
+      document.documentElement.style.setProperty("--blue", data.color || "#159cff");
+      $("colorInput").value = data.color || "#159cff";
+
+      $("background").style.backgroundImage = data.background
+        ? `url('${data.background}')`
+        : "radial-gradient(circle at 20% 20%, #104878, transparent 40%), radial-gradient(circle at 80% 70%, #163a63, transparent 40%)";
+
+      $("videoList").innerHTML = data.videos.length
+        ? data.videos.map(v => `
+            <article class="card">
+              <h3>${escapeHtml(v.name)}</h3>
+              <a class="button mt-3" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">تماشای ویدیو ↗</a>
+            </article>
+          `).join("")
+        : `<p>هنوز ویدیویی اضافه نشده است.</p>`;
+
+      $("manageVideos").innerHTML = data.videos.map((v, i) => `
+        <div class="row justify-between bg-[#081b30] px-3 py-2 rounded-lg">
+          <span>${escapeHtml(v.name)}</span>
+          <button type="button" onclick="removeVideo(${i})" style="background:#7a1c24; padding:4px 10px;">حذف</button>
+        </div>
+      `).join("");
+
+      let btns = "";
+      if (data.games.click) btns += `<button type="button" onclick="startGame('click')">🚀 سرعت کلیک</button>`;
+      if (data.games.reaction) btns += `<button type="button" onclick="startGame('reaction')">⚡ سرعت واکنش</button>`;
+      if (data.games.guess) btns += `<button type="button" onclick="startGame('guess')">🔮 حدس عدد</button>`;
+      $("gameButtons").innerHTML = btns || "<p>همه بازی‌ها غیرفعال شده‌اند.</p>";
+
+      $("chkClick").checked = Boolean(data.games.click);
+      $("chkReaction").checked = Boolean(data.games.reaction);
+      $("chkGuess").checked = Boolean(data.games.guess);
+      $("bestScoreDisplay").textContent = `بهترین رکورد سرعت کلیک: ${data.bestClick} کلیک`;
+    }
+
+    // Validate admin password and reveal management panel
+    function tryLogin() {
+      if ($("password").value.trim() === PASSWORD) {
+        $("loginMessage").textContent = "";
+        $("password").value = "";
+        $("login").classList.add("hidden");
+        $("panel").classList.remove("hidden");
+        $("nameInput").value = data.name;
+        $("taglineInput").value = data.tagline;
+        $("aparatInput").value = data.aparat;
+        showMessage("با موفقیت وارد پنل مدیریت شدید.");
+      } else {
+        $("loginMessage").textContent = "رمز اشتباه است!";
+      }
+    }
+
+    $("openAdmin").onclick = () => {
+      $("admin").classList.toggle("hidden");
+      if (!$("admin").classList.contains("hidden")) {
+        $("admin").scrollIntoView({ behavior: "smooth" });
+      }
+    };
+
+    $("closeAdmin").onclick = () => $("admin").classList.add("hidden");
+    $("loginButton").onclick = tryLogin;
+    $("password").onkeydown = e => {
+      if (e.key === "Enter") tryLogin();
+    };
+
+    $("logout").onclick = () => {
+      $("panel").classList.add("hidden");
+      $("login").classList.remove("hidden");
+      $("admin").classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showMessage("از پنل مدیریت خارج شدید.");
+    };
+
+    $("saveSettings").onclick = () => {
+      data.name = $("nameInput").value.trim() || "SalehPlay";
+      data.tagline = $("taglineInput").value.trim();
+      data.aparat = $("aparatInput").value.trim() || "https://www.aparat.com/salehplay2026";
+      save();
+      render();
+      showMessage("تنظیمات سایت ذخیره شد!");
+    };
+
+    // Read selected image file as data URL for background customization
+    function readImage(file, callback) {
+      try {
+        const reader = new FileReader();
+        reader.onload = e => callback(e.target.result);
+        reader.onerror = () => showMessage("خطا در خواندن تصویر!");
+        reader.readAsDataURL(file);
+      } catch (err) {
+        showMessage("مرورگر امکان بارگذاری تصویر را نداد.");
+      }
+    }
+
+    $("saveDesign").onclick = () => {
+      data.color = $("colorInput").value;
+      const bFile = $("bgFile").files[0];
+      if (bFile) {
+        readImage(bFile, res => {
+          data.background = res;
+          save();
+          render();
+          showMessage("تغییرات ظاهر و رنگ اعمال شد!");
+        });
+      } else {
+        save();
+        render();
+        showMessage("تغییرات ظاهر و رنگ اعمال شد!");
+      }
+    };
+
+    $("resetBg").onclick = () => {
+      data.background = "";
+      $("bgFile").value = "";
+      save();
+      render();
+      showMessage("پس‌زمینه پیش‌فرض بازگردانده شد.");
+    };
+
+    $("addVideo").onclick = () => {
+      const name = $("videoName").value.trim();
+      const url = $("videoUrl").value.trim();
+      if (!name || !url) {
+        showMessage("لطفاً عنوان و لینک ویدیو را وارد کن.");
+        return;
+      }
+      data.videos.push({ name, url });
+      $("videoName").value = "";
+      $("videoUrl").value = "";
+      save();
+      render();
+      showMessage("ویدیو اضافه شد.");
+    };
+
+    window.removeVideo = i => {
+      data.videos.splice(i, 1);
+      save();
+      render();
+      showMessage("ویدیو حذف شد.");
+    };
+
+    $("saveGames").onclick = () => {
+      data.games = {
+        click: $("chkClick").checked,
+        reaction: $("chkReaction").checked,
+        guess: $("chkGuess").checked
+      };
+      save();
+      render();
+      showMessage("وضعیت مینی‌گیم‌ها ذخیره شد!");
+    };
+
+    $("clearScores").onclick = () => {
+      data.bestClick = 0;
+      save();
+      render();
+      showMessage("رکوردها پاک شدند!");
+    };
+
+    $("exportData").onclick = () => {
+      try {
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "SalehPlay_Backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showMessage("فایل پشتیبان دانلود شد.");
+      } catch (err) {
+        showMessage("خطا در ایجاد فایل پشتیبان.");
+      }
+    };
+
+    // Interactive mini-games controller
+    window.startGame = type => {
+      const area = $("gameArea");
+      if (type === "click") {
+        let count = 0;
+        let active = true;
+        let started = false;
+        area.innerHTML = `
+          <h3>در ۵ ثانیه تا می‌توانی کلیک کن!</h3>
+          <button id="cBtn" type="button" class="text-xl px-7 py-4">کلیک کن!</button>
+          <p id="cRes">تعداد: 0</p>
+        `;
+        $("cBtn").onclick = () => {
+          if (!active) return;
+          if (!started) {
+            started = true;
+            setTimeout(() => {
+              active = false;
+              if (count > data.bestClick) {
+                data.bestClick = count;
+                save();
+                render();
+              }
+              $("cRes").innerHTML = `زمان تمام شد! امتیاز تو: <strong>${count}</strong> (رکورد: ${data.bestClick})`;
+            }, 5000);
+          }
+          count++;
+          $("cRes").textContent = `تعداد: ${count}`;
+        };
+      } else if (type === "reaction") {
+        area.innerHTML = `
+          <h3>وقتی کادر سبز شد سریع کلیک کن!</h3>
+          <div id="rBox" class="reaction">صبر کن...</div>
+        `;
+        let start = 0;
+        let ready = false;
+        const delay = 1500 + Math.random() * 2500;
+        const timer = setTimeout(() => {
+          ready = true;
+          start = Date.now();
+          const box = $("rBox");
+          if (box) {
+            box.classList.add("ready");
+            box.textContent = "الان بزن!";
+          }
+        }, delay);
+
+        $("rBox").onclick = () => {
+          if (!ready) {
+            clearTimeout(timer);
+            $("rBox").textContent = "زود زدی! دوباره بازی را انتخاب کن.";
+          } else {
+            $("rBox").textContent = `سرعت واکنش تو: ${Date.now() - start} میلی‌ثانیه!`;
+            ready = false;
+          }
+        };
+      } else if (type === "guess") {
+        const secret = Math.floor(Math.random() * 50) + 1;
+        area.innerHTML = `
+          <h3>یک عدد بین ۱ تا ۵۰ حدس بزن</h3>
+          <div class="row">
+            <input id="gIn" type="number" min="1" max="50" class="w-32">
+            <button id="gBtn" type="button">بررسی</button>
+          </div>
+          <p id="gMsg"></p>
+        `;
+        $("gBtn").onclick = () => {
+          const val = Number($("gIn").value);
+          if (!val) return;
+          if (val === secret) $("gMsg").textContent = `🎉 آفرین! عدد درست ${secret} بود!`;
+          else if (val < secret) $("gMsg").textContent = "بزرگ‌تر است ⬆️";
+          else $("gMsg").textContent = "کوچک‌تر است ⬇️";
+        };
+      }
+    };
+
+    render();
+  </script>
+</body>
+</html>
+
